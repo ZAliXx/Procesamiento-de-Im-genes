@@ -1,0 +1,269 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    padding: 20px 0;
+    margin-bottom: 30px;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+.scanner-container {
+    position: relative;
+    width: 100%;
+    margin-bottom: 30px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+#scanner-view {
+    width: 100%;
+    height: 400px;
+    background-color: #000;
+}
+
+.instructions {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.secondary-controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.secondary-btn {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    color: white;
+}
+
+.secondary-btn i {
+    margin-right: 8px;
+}
+
+.secondary-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateY(-2px);
+}
+
+.primary-controls {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+@media (min-width: 768px) {
+    .primary-controls {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.primary-btn {
+    padding: 18px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.primary-btn i {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.btn-start {
+    background: linear-gradient(to bottom, #4CAF50, #388E3C);
+    color: white;
+}
+
+.btn-stop {
+    background: linear-gradient(to bottom, #F44336, #D32F2F);
+    color: white;
+}
+
+.btn-change {
+    background: linear-gradient(to bottom, #2196F3, #1976D2);
+    color: white;
+}
+
+.btn-help {
+    background: linear-gradient(to bottom, #FF9800, #F57C00);
+    color: white;
+}
+
+.btn-animation {
+    background: linear-gradient(to bottom, #9C27B0, #7B1FA2);
+    color: white;
+}
+
+.btn-video {
+    background: linear-gradient(to bottom, #E91E63, #C2185B);
+    color: white;
+}
+
+.btn-trivia {
+    background: linear-gradient(to bottom, #009688, #00796B);
+    color: white;
+}
+
+.primary-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
+}
+
+.primary-btn:active {
+    transform: translateY(0);
+}
+
+.status {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+}
+
+.status-indicator {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    margin-right: 10px;
+    background-color: #F44336;
+}
+
+.status-active {
+    background-color: #4CAF50;
+}
+
+.status-text {
+    font-weight: 500;
+}
+
+.objects-panel {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.objects-panel h3 {
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.object-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+}
+
+.object-item {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    width: 120px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.object-item:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.05);
+}
+
+.object-icon {
+    font-size: 2rem;
+    margin-bottom: 8px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.controls-container {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+    padding: 15px;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+}
+
+.controls-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.secondary-controls {
+    margin-bottom: 15px;
+}
+
+.scanner-active .secondary-controls {
+    display: flex;
+}

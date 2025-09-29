@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScannerGol - Archivos Externos</title>
+    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.1.5/dist/mindar-image.prod.js"></script>
+    <script src="https://aframe.io/releases/1.2.0/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.1.5/dist/mindar-image-aframe.prod.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Enlace a archivo CSS externo -->
+    <link rel="stylesheet" href="principal.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>ScannerGol AR</h1>
+            <p class="subtitle">Escáner de Realidad Aumentada con Controles Interactivos</p>
+        </header>
+        
+        <div class="instructions">
+            <p>🔍 Enfoca la cámara hacia un marcador AR para visualizar objetos en 3D. Utiliza los botones para controlar la experiencia.</p>
+        </div>
+        
+        <div class="status">
+            <div class="status-indicator" id="status-indicator"></div>
+            <div class="status-text" id="status-text">Escáner inactivo</div>
+        </div>
+        
+        <div class="scanner-container">
+            <a-scene 
+                id="scanner-view"
+                mindar-image="imageTargetSrc: https://cdn.jsdelivr.net/gh/hiukim/mind-ar-js@1.1.5/examples/image-tracking/assets/card-example/card.mind;"
+                vr-mode-ui="enabled: false"
+                device-orientation-permission-ui="enabled: false"
+                color-space="sRGB"
+                renderer="colorManagement: true, physicallyCorrectLights">
+                
+                <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+                
+                <a-entity mindar-image-target="targetIndex: 0">
+                    <a-sphere position="0 0 0" radius="0.25" color="#EF2D5E" class="clickable"></a-sphere>
+                </a-entity>
+            </a-scene>
+        </div>
+        
+        <div class="objects-panel">
+            <h3>Objetos 3D Disponibles</h3>
+            <div class="object-list">
+                <div class="object-item" data-object="sphere">
+                    <div class="object-icon">🔴</div>
+                    <div>Esfera</div>
+                </div>
+                <div class="object-item" data-object="cube">
+                    <div class="object-icon">🧊</div>
+                    <div>Cubo</div>
+                </div>
+                <div class="object-item" data-object="cone">
+                    <div class="object-icon">🔺</div>
+                    <div>Cono</div>
+                </div>
+                <div class="object-item" data-object="torus">
+                    <div class="object-icon">⭕</div>
+                    <div>Toro</div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>ScannerGol AR - Realidad Aumentada para todos © 2023</p>
+        </footer>
+    </div>
+
+    <div class="controls-container">
+        <div class="controls-wrapper">
+            <div class="secondary-controls" id="secondary-controls" style="display: none;">
+                <button class="secondary-btn btn-animation" id="btn-animation">
+                    <i class="fas fa-play-circle"></i>
+                    <span>Play Animación</span>
+                </button>
+                
+                <button class="secondary-btn btn-video" id="btn-video">
+                    <i class="fas fa-video"></i>
+                    <span>Play Video</span>
+                </button>
+                
+                <button class="secondary-btn btn-trivia" id="btn-trivia">
+                    <i class="fas fa-question-circle"></i>
+                    <span>Trivia</span>
+                </button>
+            </div>
+            
+            <div class="primary-controls">
+                <button class="primary-btn btn-start" id="btn-start">
+                    <i class="fas fa-play"></i>
+                    <span>Iniciar Escáner</span>
+                </button>
+                
+                <button class="primary-btn btn-stop" id="btn-stop">
+                    <i class="fas fa-stop"></i>
+                    <span>Detener Escáner</span>
+                </button>
+                
+                <button class="primary-btn btn-change" id="btn-change">
+                    <i class="fas fa-sync-alt"></i>
+                    <span>Cambiar Vista</span>
+                </button>
+                
+                <button class="primary-btn btn-help" id="btn-help">
+                    <i class="fas fa-info-circle"></i>
+                    <span>Ayuda</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enlace a archivo JavaScript externo -->
+    <script src="main.js"></script>
+</body>
+</html>
