@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScannerGol - Copa Asiática</title>
+    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.1.5/dist/mindar-image.prod.js"></script>
+    <script src="https://aframe.io/releases/1.2.0/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.1.5/dist/mindar-image-aframe.prod.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="principal.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>ScannerGol</h1>
+            <p class="subtitle">AFC</p>
+        </header>
+        
+        <div class="navigation-buttons">
+            <a href="index.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i> Volver al Inicio 
+            </a>
+        </div>
+
+        <div class="instructions">
+            <p>🔍 Enfoca la cámara hacia una bandera del país de tu equipo. Utiliza los botones para controlar la experiencia. 👀</p>
+        </div>
+        
+        <div class="status">
+            <div class="status-indicator" id="status-indicator"></div>
+            <div class="status-text" id="status-text">Escáner inactivo</div>
+        </div>
+
+        <div class="scanner-container">
+            <a-scene 
+                id="scanner-view"
+                mindar-image="imageTargetSrc: ./assets/afc.mind; 
+                            autoStart: false; 
+                            uiScanning: no; 
+                            uiLoading: no; 
+                            maxTrack: 1; 
+                            filterMinCF: 0.0001; 
+                            filterBeta: 1000;"
+                mindar-image-ui="displayMode: no"
+                color-space="sRGB"
+                device-orientation-permission-ui="enabled: true"
+                vr-mode-ui="enabled: false"
+                renderer="colorManagement: true, physicallyCorrectLights">
+
+                <a-assets>
+                    <a-asset-item id="modeloMexico" src="./assets/Kaktus.gltf"></a-asset-item>
+                    <a-asset-item id="modeloTrofeo" src="./assets/Trophy.gltf"></a-asset-item>
+                    <a-asset-item id="modeloChamps" src="./assets/champions.glb"></a-asset-item>
+
+                    <video id="videoCorea" src="./video/coreavideo.mp4" preload="auto" webkit-playsinline playsinline crossorigin="anonymous"></video>
+                    <video id="videoIran" src="./video/iranvideo.mp4" preload="auto" webkit-playsinline playsinline crossorigin="anonymous"></video>        
+                    <video id="videoJapon" src="./video/jpnvideo.mp4" preload="auto" webkit-playsinline playsinline crossorigin="anonymous"></video>
+                    <video id="videoJord" src="./video/jordvideo.mp4" preload="auto" webkit-playsinline playsinline crossorigin="anonymous"></video>
+                    <video id="videoUzbk" src="./video/uzbkvideo.mp4" preload="auto" webkit-playsinline playsinline crossorigin="anonymous"></video>
+                </a-assets>
+
+                <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+                
+                <a-entity id="debug-camera" camera="active: false" look-controls>
+                    <a-entity cursor="rayOrigin: mouse" raycaster="objects: .clickable"></a-entity>
+                </a-entity>
+
+                <!-- Targets Corea (3 targets) -->
+                <a-entity id="target-corea-0" mindar-image-target="targetIndex: 0">
+                    <a-gltf-model id="gltf-corea-0" 
+                                  class="corea-content"
+                                  src="#modeloTrofeo" 
+                                  visible="false"
+                                  position="0 0 0" 
+                                  scale="0.2 0.2 0.2">
+                    </a-gltf-model>
+                    <a-video id="video-corea-0" src="#videoCorea" width="1.6" height="0.9" 
+                             position="0 0 0" visible="false" rotation="0 0 0">
+                    </a-video>
+                </a-entity>
+
+                <a-entity id="target-corea-1" mindar-image-target="targetIndex: 1">
+                    <a-gltf-model id="gltf-corea-1" 
+                                  class="corea-content"
+                                  src="#modeloTrofeo" 
+                                  visible="false"
+                                  position="0 0 0" 
+                                  scale="0.2 0.2 0.2">
+                    </a-gltf-model>
+                    <a-video id="video-corea-1" src="#videoCorea" width="1.6" height="0.9" 
+                             position="0 0 0" visible="false" rotation="0 0 0">
+                    </a-video>
+                </a-entity>
+
+                <a-entity id="target-corea-2" mindar-image-target="targetIndex: 2">
+                    <a-gltf-model id="gltf-corea-2" 
+                                  class="corea-content"
+                                  src="#modeloTrofeo" 
+                                  visible="false"
+                                  position="0 0 0" 
+                                  scale="0.2 0.2 0.2">
+                    </a-gltf-model>
+                    <a-video id="video-corea-2" src="#videoCorea" width="1.6" height="0.9" 
+                             position="0 0 0" visible="false" rotation="0 0 0">
+                    </a-video>
+                </a-entity>
+
+                <!-- Targets Irán (3 targets) -->
+                <a-entity id="target-iran-3" mindar-image-target="targetIndex: 3">
+                    <a-gltf-model id="gltf-iran-3" 
+                                  class="iran-content"
+                                  src="#modeloMexico" 
+                                  visible="false"
+                                  position="0 0 0" 
+                                  scale="0.1 0.1 0.1">
+                    </a-gltf-model>
+                    <a-video id="video-iran-3" src="#videoIran" width="1.6" height="0.9" 
+                             position="0 0 0" visible="false" rotation="0 0 0">
+                    </a-video>
+                </a-entity>
+
+                <a-entity id="target-iran-4" mindar-image-target="targetIndex: 4">
+                    <a-gltf-model id="gltf-iran-4" 
+                                  class="iran-content"
+                                  src="#modeloMexico" 
+                                  visible="false"
+                                  position="0 0 0" 
+                                  scale="0.1 0.1 0.1">
+                    </a-gltf-model>
+                    <a-video id="video-iran-4" src="#videoIran" width="1.6" height="0.9" 
+                             position="0 0 0" visible="false" rotation="0 0 0">
+                    </a-video>
+                </a-entity>
+
+                <a-entity id="target-iran-5" mindar-image-target="targetIndex: 5">
+                    <a-gltf-model id="gltf-iran-5" 
+                                  class="iran-content"
+                                  src="#modeloMexico" 
+                                  visible="false"
+                                  position="0 0 0" 
+                                  scale="0.1 0.1 0.1">
+                    </a-gltf-model>
+                    <a-video id="video-iran-5" src="#videoIran" width="1.6" height="0.9" 
+                             position="0 0 0" visible="false" rotation="0 0 0">
+                    </a-video>
+                </a-entity>
+
+                <!-- Targets Japón (3 targets) -->
+                <a-entity id="target-japon-6" mindar-image-target="targetIndex: 6">
+                    <a-gltf-model id="gltf-japon-6" 
+                                  class="japon-content"
+                                  src="#modeloTrofeo" 
+                                  visible="false"
+                                  position="0 0 0" 
+                                  scale="0.2 0.2 0.2">
+                    </a-gltf-model>
+                    <a-video id="video-japon-6" src="#videoJapon" width="1.6" height="0.9" 
+                             position="0 0 0" visible="false" rotation="0 0 0">
+                    </a-video>
+                </a-entity>
+
+                <a-entity id="target-japon-7" mindar-image-target="targetIndex: 7">
+                    <a-gltf-model id="gltf-japon-7" 
+                                  class="japon-content"
+                                  src="#modeloTrofeo" 
+                                  visible="false"
+                                  position="0 0 0" 
+                                  scale="0.2 0.2 0.2">
+                    </a-gltf-model>
+                    <a-video id="video-japon-7" src="#videoJapon" width="1.6" height="0.9" 
+                             position="0 0 0" visible="false" rotation="0 0 0">
+                    </a-video>
+                </a-entity>
+
+                <a-entity id="target-japon-8" mindar-image-target="targetIndex: 8">
+                    <a-gltf-model id="gltf-japon-8" 
+                                  class="japon-content"
+                                  src="#modeloTrofeo" 
+                                  visible="false"
+                                  position="0 0 0" 
+                                  scale="0.2 0.2 0.2">
+                    </a-gltf-model>
+                    <a-video id="video-japon-8" src="#videoJapon" width="1.6" height="0.9" 
+                             position="0 0 0" visible="false" rotation="0 0 0">
+                    </a-video>
+                </a-entity>
+
+                <!-- Targets Jordania (3 targets) -->
+                <a-entity id="target-jordania-9" mindar-image-target="targetIndex: 9">
+                    <a-gltf-model id="gltf-jordania-9" 
+                                  class="jordania-content"
+                                  src="#modeloMexico" 
+                                  visible="false"
+                                  position="0 0 0" 
+                                  scale="0.05 0.05 0.05">
+                    </a-gltf-model>
+                    <a-video id="video-jordania-9" src="#videoJord" width="1.6" height="0.9" 
+                             position="0 0 0" visible="false" rotation="0 0 0">
+                    </a-video>
+                </a-entity>
+
+                <a-entity id="target-jordania-10" mindar-image-target="targetIndex: 10">
+                    <a-gltf-model id="gltf-jordania-10" 
+                                  class="jordania-content"
+                                  src="#modeloMexico" 
+                                  visible="false"
+                                  position="0 0 0" 
+                                  scale="0.05 0.05 0.05">
+                    </a-gltf-model>
+                    <a-video id="video-jordania-10" src="#videoJord" width="1.6" height="0.9" 
+                             position="0 0 0" visible="false" rotation="0 0 0">
+                    </a-video>
+                </a-entity>
+
+                <a-entity id="target-jordania-11" mindar-image-target="targetIndex: 11">
+                    <a-gltf-model id="gltf-jordania-11" 
+                                  class="jordania-content"
+                                  src="#modeloMexico" 
+                                  visible="false"
+                                  position="0 0 0" 
+                                  scale="0.05 0.05 0.05">
+                    </a-gltf-model>
+                    <a-video id="video-jordania-11" src="#videoJord" width="1.6" height="0.9" 
+                             position="0 0 0" visible="false" rotation="0 0 0">
+                    </a-video>
+                </a-entity>
+
+                <!-- Targets Uzbekistán (3 targets) -->
+                <a-entity id="target-uzbekistan-12" mindar-image-target="targetIndex: 12">
+                    <a-gltf-model id="gltf-uzbekistan-12" 
+                                  class="uzbekistan-content"
+                                  src="#modeloChamps" 
+                                  visible="false"
+                                  position="0 0 0" 
+                                  scale="0.1 0.1 0.1">
+                    </a-gltf-model>
+                    <a-video id="video-uzbekistan-12" src="#videoUzbk" width="1.6" height="0.9" 
+                             position="0 0 0" visible="false" rotation="0 0 0">
+                    </a-video>
+                </a-entity>
+
+                <a-entity id="target-uzbekistan-13" mindar-image-target="targetIndex: 13">
+                    <a-gltf-model id="gltf-uzbekistan-13" 
+                                  class="uzbekistan-content"
+                                  src="#modeloChamps" 
+                                  visible="false"
+                                  position="0 0 0" 
+                                  scale="0.1 0.1 0.1">
+                    </a-gltf-model>
+                    <a-video id="video-uzbekistan-13" src="#videoUzbk" width="1.6" height="0.9" 
+                             position="0 0 0" visible="false" rotation="0 0 0">
+                    </a-video>
+                </a-entity>
+
+                <a-entity id="target-uzbekistan-14" mindar-image-target="targetIndex: 14">
+                    <a-gltf-model id="gltf-uzbekistan-14" 
+                                  class="uzbekistan-content"
+                                  src="#modeloChamps" 
+                                  visible="false"
+                                  position="0 0 0" 
+                                  scale="0.1 0.1 0.1">
+                    </a-gltf-model>
+                    <a-video id="video-uzbekistan-14" src="#videoUzbk" width="1.6" height="0.9" 
+                             position="0 0 0" visible="false" rotation="0 0 0">
+                    </a-video>
+                </a-entity>
+
+            </a-scene>
+        </div>
+
+        <!-- Panel de Información -->
+        <div class="info-panel hidden" id="info-panel">
+            <div class="info-content">
+                <h2 id="info-title">Título</h2>
+                <p id="info-description">Descripción</p>
+                <button class="close-btn" id="close-info">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Panel de Trivia -->
+        <div class="trivia-panel hidden" id="trivia-panel">
+            <div class="trivia-content">
+                <div class="trivia-header">
+                    <h2>🎯 Trivia ScannerGol</h2>
+                    <button class="close-btn" id="trivia-close">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="trivia-body">
+                    <div class="trivia-question" id="trivia-question">
+                        ¿A qué país pertenece esta bandera?
+                    </div>
+                    
+                    <div class="trivia-options">
+                        <button class="trivia-option" data-correct="false">
+                            <span class="option-text">Opción 1</span>
+                        </button>
+                        <button class="trivia-option" data-correct="false">
+                            <span class="option-text">Opción 2</span>
+                        </button>
+                        <button class="trivia-option" data-correct="true">
+                            <span class="option-text">Opción 3</span>
+                        </button>
+                        <button class="trivia-option" data-correct="false">
+                            <span class="option-text">Opción 4</span>
+                        </button>
+                    </div>
+                    
+                    <div class="trivia-feedback hidden" id="trivia-feedback">
+                        <div class="feedback-content">
+                            <p id="feedback-text"></p>
+                            <button class="trivia-next-btn" id="trivia-next">
+                                Continuar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Marcador de Estadísticas -->
+        <div class="scoreboard-panel hidden" id="scoreboard-panel">
+            <div class="scoreboard-content">
+                <div class="scoreboard-header">
+                    <h2>⚽ Marcador ScannerGol</h2>
+                    <button class="close-btn" id="close-scoreboard">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="teams-container">
+                    <div class="team home-team">
+                        <div class="team-flag">🌎</div>
+                        <div class="team-name">LOCAL</div>
+                        <div class="team-score" id="home-score">0</div>
+                    </div>
+                    
+                    <div class="vs-separator">
+                        <span>VS</span>
+                    </div>
+                    
+                    <div class="team away-team">
+                        <div class="team-flag">🌎</div>
+                        <div class="team-name">RIVAL</div>
+                        <div class="team-score" id="away-score">0</div>
+                    </div>
+                </div>
+                
+                <div class="match-info">
+                    <div class="match-time">
+                        <i class="fas fa-clock"></i>
+                        <span>Tiempo: <span id="match-time">00:00</span></span>
+                    </div>
+                    <div class="match-stats">
+                        <div class="stat">
+                            <span class="stat-label">Posesión</span>
+                            <span class="stat-value" id="possession">65% - 35%</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Tiros</span>
+                            <span class="stat-value" id="shots">8 - 3</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Faltas</span>
+                            <span class="stat-value" id="fouls">12 - 15</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="score-controls">
+                    <button class="score-btn" id="add-home-goal">
+                        <i class="fas fa-futbol"></i>
+                        Gol Local
+                    </button>
+                    <button class="score-btn" id="add-away-goal">
+                        <i class="fas fa-futbol"></i>
+                        Gol Rival
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>ScannerGol</p>
+        </footer>
+    </div>
+
+    <!-- Controles -->
+    <div class="controls-container">
+        <div class="controls-wrapper">
+            <div class="secondary-controls" id="secondary-controls">
+                <button class="secondary-btn btn-animation" id="btn-animation">
+                    <i class="fas fa-play-circle"></i>
+                    <span>🪄</span>
+                </button>
+                
+                <div class="video-controls">
+                    <div class="video-main-buttons">
+                        <button class="secondary-btn btn-play-pause" id="btn-play-pause">
+                            <i class="fas fa-play"></i>
+                            <span>🎞</span>
+                        </button>
+                        
+                        <button class="secondary-btn btn-video-filters" id="btn-video-filters">
+                            <i class="fas fa-sliders-h"></i>
+                            <span>Filtros</span>
+                            <i class="fas fa-chevron-down dropdown-arrow"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="video-submenu hidden" id="video-submenu">
+    <!-- Filtros de Video -->
+    <div class="video-filter-options">
+        <button class="filter-btn" data-filter="blue">
+            <div class="filter-preview blue"></div>
+            Filtro Azul
+        </button>
+        <button class="filter-btn" data-filter="yellow">
+            <div class="filter-preview yellow"></div>
+            Filtro Amarillo
+        </button>
+        <button class="filter-btn" data-filter="pink">
+            <div class="filter-preview pink"></div>
+            Filtro Rosa
+        </button>
+        <button class="filter-btn" data-filter="sepia">
+            <div class="filter-preview sepia"></div>
+            Filtro Sepia
+        </button>
+        <button class="filter-btn" data-filter="none">
+            <div class="filter-preview" style="background: linear-gradient(45deg, #666, #999);"></div>
+            Sin Filtro
+        </button>
+    </div>
+    
+    <div class="filter-separator"></div>
+    
+    <!-- Botón para detener video -->
+    <button class="submenu-btn btn-stop-video" id="btn-stop-video">
+        <i class="fas fa-stop" style="color: #ff4757;"></i>
+        Detener Video
+    </button>
+</div>
+                </div>
+                
+                <button class="secondary-btn btn-trivia" id="btn-trivia">
+                    <i class="fas fa-question-circle"></i>
+                    <span>❓</span>
+                </button>
+
+                <button class="secondary-btn btn-stats" id="btn-stats">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>📊</span>
+                </button>
+            </div>
+   
+            <div class="primary-controls">
+                <button class="primary-btn btn-start" id="btn-start" title="Iniciar Escáner">
+                    <i class="fas fa-play"></i>
+                </button>
+                
+                <button class="primary-btn btn-stop" id="btn-stop" title="Detener Escáner">
+                    <i class="fas fa-stop"></i>
+                </button>
+                
+                <button class="primary-btn btn-help" id="btn-help" title="Ayuda e Información">
+                    <i class="fas fa-info-circle"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Barra Lateral de Ayuda -->
+    <div class="help-sidebar" id="help-sidebar">
+        <div class="sidebar-header">
+            <h2>ℹ️ Información</h2>
+            <button class="close-sidebar" id="close-help">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="sidebar-content">
+            <div class="help-section">
+                <h3>📱 Cómo Usar ScannerGol 🤔</h3>
+                <p>Enfoca la cámara hacia cualquier bandera de fútbol para activar experiencias interactivas en realidad aumentada.</p>
+            </div>
+            
+            <div class="help-section">
+                <h3>🎮 Controles Disponibles 🤳🏼</h3>
+                <ul class="features-list">
+                    <li><i class="fas fa-play-circle"></i> <strong>🪄Animación:</strong> Activa movimientos al modelo 3D que se aprecia en pantalla.</li>
+                    <li><i class="fas fa-video"></i> <strong>🎞Video:</strong> Reproduce un recuerdo conmemorativo del equipo.</li>
+                    <li><i class="fas fa-question-circle"></i> <strong>❓Trivia:</strong> Pon a prueba tus conocimientos.</li>
+                    <li><i class="fas fa-chart-bar"></i> <strong>📊Estadísticas:</strong> Adivina el marcador final del juego.</li>
+                </ul>
+            </div>
+            
+            <div class="help-section">
+                <h3>🎬 Video Introductorio</h3>
+                <p>✨Conoce más sobre ScannerGol y sus funcionalidades:</p>
+                <button class="video-btn" id="intro-video-btn">
+                    <i class="fas fa-play"></i>
+                    Ver Video Introductorio
+                </button>
+            </div>
+            
+            <div class="help-section">
+                <h3>Procesamiento de Imágenes 📷 </h3>
+                <p>🤓☝️Este es un proyecto final universitario hecho con fines educativos.</p>
+                <p>✨Hecho por: Belén Quetzalli✨</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay para la barra lateral -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <script src="main.js"></script>
+</body>
+</html>

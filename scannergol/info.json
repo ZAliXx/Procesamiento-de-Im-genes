@@ -1,0 +1,704 @@
+{
+  "mexico": {
+    "titulo": "Bandera de México",
+    "descripcion": "México nunca ha ganado una Copa del Mundo, pero sí ha sido el país sede del torneo en dos ocasiones (1970 y 1986).",
+    "modelo": "Kaktus.gltf",
+    "animaciones": [],
+    "videos": [],
+    "trivia": [
+      {
+        "pregunta": "¿En qué años México fue sede del Mundial?",
+        "opciones": [
+          {"texto": "1970 y 1986", "correcta": true},
+          {"texto": "1994 y 1998", "correcta": false},
+          {"texto": "2002 y 2006", "correcta": false},
+          {"texto": "1982 y 1990", "correcta": false}
+        ]
+      },
+      {
+        "pregunta": "¿Cuál es el apodo de la selección mexicana?",
+        "opciones": [
+          {"texto": "El Tricolor", "correcta": true},
+          {"texto": "Los Aztecas", "correcta": false},
+          {"texto": "Los Charros", "correcta": false},
+          {"texto": "Los Vaqueros", "correcta": false}
+        ]
+      },
+      {
+        "pregunta": "¿Quién es el máximo goleador histórico de México?",
+        "opciones": [
+          {"texto": "Javier Hernández", "correcta": true},
+          {"texto": "Cuauhtémoc Blanco", "correcta": false},
+          {"texto": "Rafael Márquez", "correcta": false},
+          {"texto": "Jorge Campos", "correcta": false}
+        ]
+      },
+      {
+        "pregunta": "¿En qué estadio juega de local México?",
+        "opciones": [
+          {"texto": "Estadio Azteca", "correcta": true},
+          {"texto": "Estadio Jalisco", "correcta": false},
+          {"texto": "Estadio Omnilife", "correcta": false},
+          {"texto": "Estadio Universitario", "correcta": false}
+        ]
+      },
+      {
+        "pregunta": "¿Qué lugar obtuvo México en el Mundial 1970?",
+        "opciones": [
+          {"texto": "Cuartos de final", "correcta": true},
+          {"texto": "Semifinales", "correcta": false},
+          {"texto": "Subcampeón", "correcta": false},
+          {"texto": "Campeón", "correcta": false}
+        ]
+      }
+    ]
+  },
+  "argentina": {
+    "titulo": "Bandera de Argentina",
+    "descripcion": "Argentina ha ganado 3 Copas del Mundo (1978, 1986, 2022) y es conocida por tener a grandes jugadores como Maradona y Messi.",
+    "modelo": "modelo-argentina.gltf",
+    "animaciones": [],
+    "videos": [],
+    "trivia": [
+      {
+        "pregunta": "¿Cuántas Copas del Mundo ha ganado Argentina?",
+        "opciones": [
+          {"texto": "3", "correcta": true},
+          {"texto": "2", "correcta": false},
+          {"texto": "4", "correcta": false},
+          {"texto": "5", "correcta": false}
+        ]
+      },
+      {
+        "pregunta": "¿Quién anotó el 'Gol del Siglo' en 1986?",
+        "opciones": [
+          {"texto": "Diego Maradona", "correcta": true},
+          {"texto": "Lionel Messi", "correcta": false},
+          {"texto": "Gabriel Batistuta", "correcta": false},
+          {"texto": "Mario Kempes", "correcta": false}
+        ]
+      },
+      {
+        "pregunta": "¿En qué año Argentina ganó su primer Mundial?",
+        "opciones": [
+          {"texto": "1978", "correcta": true},
+          {"texto": "1986", "correcta": false},
+          {"texto": "1930", "correcta": false},
+          {"texto": "1990", "correcta": false}
+        ]
+      },
+      {
+        "pregunta": "¿Cuál es el clásico rival de Argentina?",
+        "opciones": [
+          {"texto": "Brasil", "correcta": true},
+          {"texto": "Uruguay", "correcta": false},
+          {"texto": "Chile", "correcta": false},
+          {"texto": "Paraguay", "correcta": false}
+        ]
+      },
+      {
+        "pregunta": "¿Qué jugador tiene más partidos con Argentina?",
+        "opciones": [
+          {"texto": "Lionel Messi", "correcta": true},
+          {"texto": "Javier Mascherano", "correcta": false},
+          {"texto": "Diego Maradona", "correcta": false},
+          {"texto": "Sergio Agüero", "correcta": false}
+        ]
+      }
+    ]
+  },
+  "aussie": {
+    "titulo": "Bandera de Australia",
+    "descripcion": "Australia ganó la Copa Asiática en 2015 tras haber pasado años compitiendo en la OFC antes de unirse formalmente a la AFC.",
+    "modelo": "modelo-argentina.gltf",
+    "animaciones": [],
+    "videos": [],
+    "trivia": [
+      {
+        "pregunta": "¿En qué año Australia ganó la Copa Asiática?",
+        "opciones": [
+          {"texto": "2015", "correcta": true},
+          {"texto": "2011", "correcta": false},
+          {"texto": "2007", "correcta": false},
+          {"texto": "2019", "correcta": false}
+        ]
+      },
+      {
+        "pregunta": "¿Cuál es el apodo de la selección australiana?",
+        "opciones": [
+          {"texto": "Socceroos", "correcta": true},
+          {"texto": "Kangaroos", "correcta": false},
+          {"texto": "Aussies", "correcta": false},
+          {"texto": "Boomerangs", "correcta": false}
+        ]
+      },
+      {
+        "pregunta": "¿En qué confederación juega Australia actualmente?",
+        "opciones": [
+          {"texto": "AFC (Asia)", "correcta": true},
+          {"texto": "OFC (Oceanía)", "correcta": false},
+          {"texto": "UEFA (Europa)", "correcta": false},
+          {"texto": "CONMEBOL (Sudamérica)", "correcta": false}
+        ]
+      },
+      {
+        "pregunta": "¿Quién es el máximo goleador histórico de Australia?",
+        "opciones": [
+          {"texto": "Tim Cahill", "correcta": true},
+          {"texto": "Harry Kewell", "correcta": false},
+          {"texto": "Mark Viduka", "correcta": false},
+          {"texto": "John Aloisi", "correcta": false}
+        ]
+      },
+      {
+        "pregunta": "¿En qué Mundial Australia llegó a octavos de final?",
+        "opciones": [
+          {"texto": "2006", "correcta": true},
+          {"texto": "2010", "correcta": false},
+          {"texto": "2014", "correcta": false},
+          {"texto": "2018", "correcta": false}
+        ]
+      }
+    ]
+  },
+  "canada": {
+    "titulo": "Bandera de Canadá",
+    "descripcion": "La selección masculina de Canadá ganó la Copa Oro/CONCACAF en 1985.",
+    "modelo": "modelo-argentina.gltf",
+    "animaciones": [],
+    "videos": [],
+    "trivia": [
+      {
+        "pregunta": "¿En qué año Canadá ganó la Copa Oro?",
+        "opciones": [
+          {"texto": "1985", "correcta": true},
+          {"texto": "1991", "correcta": false},
+          {"texto": "2000", "correcta": false},
+          {"texto": "2007", "correcta": false}
+        ]
+      },
+      {
+        "pregunta": "¿Quién es el jugador canadiense más famoso actualmente?",
+        "opciones": [
+          {"texto": "Alphonso Davies", "correcta": true},
+          {"texto": "Jonathan David", "correcta": false},
+          {"texto": "Cyle Larin", "correcta": false},
+          {"texto": "Atiba Hutchinson", "correcta": false}
+        ]
+      },
+      {
+        "pregunta": "¿En qué año Canadá clasificó al Mundial después de 36 años?",
+        "opciones": [
+          {"texto": "2022", "correcta": true},
+          {"texto": "2018", "correcta": false},
+          {"texto": "2014", "correcta": false},
+          {"texto": "2010", "correcta": false}
+        ]
+      },
+      {
+        "pregunta": "¿Cuál es el apodo de la selección canadiense?",
+        "opciones": [
+          {"texto": "Les Rouges (The Reds)", "correcta": true},
+          {"texto": "Maple Leafs", "correcta": false},
+          {"texto": "Canucks", "correcta": false},
+          {"texto": "Northern Stars", "correcta": false}
+        ]
+      },
+      {
+        "pregunta": "¿Contra qué equipo Canadá anotó su primer gol en Mundiales?",
+        "opciones": [
+          {"texto": "Croacia", "correcta": true},
+          {"texto": "Brasil", "correcta": false},
+          {"texto": "Bélgica", "correcta": false},
+          {"texto": "Marruecos", "correcta": false}
+        ]
+      }
+    ]
+  },
+  "corea": {
+    "titulo": "Bandera de Corea del Sur",
+    "descripcion": "Corea del Sur fue la primera selección asiática en alcanzar las semifinales de un Mundial (2002).",
+    "modelo": "modelo-argentina.gltf",
+    "animaciones": [],
+    "videos": [],
+    "trivia": [
+      {
+        "pregunta": "¿En qué Mundial Corea del Sur llegó a semifinales?",
+        "opciones": [
+          {"texto": "2002", "correcta": true},
+          {"texto": "2010", "correcta": false},
+          {"texto": "1998", "correcta": false},
+          {"texto": "2014", "correcta": false}
+        ]
+      },
+      {
+        "pregunta": "¿Quién es el máximo goleador histórico de Corea del Sur?",
+        "opciones": [
+          {"texto": "Cha Bum-kun", "correcta": true},
+          {"texto": "Son Heung-min", "correcta": false},
+          {"texto": "Park Ji-sung", "correcta": false},
+          {"texto": "Hwang Sun-hong", "correcta": false}
+        ]
+      },
+      {
+        "pregunta": "¿Cuántas veces ha ganado Corea la Copa Asiática?",
+        "opciones": [
+          {"texto": "2 veces", "correcta": true},
+          {"texto": "1 vez", "correcta": false},
+          {"texto": "3 veces", "correcta": false},
+          {"texto": "4 veces", "correcta": false}
+        ]
+      },
+      {
+        "pregunta": "¿Qué jugador coreano ganó la Bota de Oro en Londres 2012?",
+        "opciones": [
+          {"texto": "Park Chu-young", "correcta": true},
+          {"texto": "Son Heung-min", "correcta": false},
+          {"texto": "Ki Sung-yueng", "correcta": false},
+          {"texto": "Lee Dong-gook", "correcta": false}
+        ]
+      },
+      {
+        "pregunta": "¿Contra qué equipo Corea hizo el 'Milagro de Kazán'?",
+        "opciones": [
+          {"texto": "Alemania", "correcta": true},
+          {"texto": "Brasil", "correcta": false},
+          {"texto": "Argentina", "correcta": false},
+          {"texto": "España", "correcta": false}
+        ]
+      }
+    ]
+  },
+  "ecuador": {
+    "titulo": "Bandera de Ecuador",
+    "descripcion": "Ecuador empezó a participar internacionalmente en torneos sudamericanos desde fines de 1930.",
+    "modelo": "modelo-argentina.gltf",
+    "animaciones": [],
+    "videos": [],
+    "trivia": [
+      {
+        "pregunta": "¿En qué año Ecuador clasificó por primera vez a un Mundial?",
+        "opciones": [
+          {"texto": "2002", "correcta": true},
+          {"texto": "1998", "correcta": false},
+          {"texto": "2006", "correcta": false},
+          {"texto": "2010", "correcta": false}
+        ]
+      },
+      {
+        "pregunta": "¿En qué ciudad juega Ecuador sus partidos de local?",
+        "opciones": [
+          {"texto": "Quito", "correcta": true},
+          {"texto": "Guayaquil", "correcta": false},
+          {"texto": "Cuenca", "correcta": false},
+          {"texto": "Manta", "correcta": false}
+        ]
+      },
+      {
+        "pregunta": "¿Quién es el máximo goleador histórico de Ecuador?",
+        "opciones": [
+          {"texto": "Enner Valencia", "correcta": true},
+          {"texto": "Álex Aguinaga", "correcta": false},
+          {"texto": "Christian Benítez", "correcta": false},
+          {"texto": "Felipe Caicedo", "correcta": false}
+        ]
+      },
+      {
+        "pregunta": "¿Cuál es el apodo de la selección ecuatoriana?",
+        "opciones": [
+          {"texto": "La Tri", "correcta": true},
+          {"texto": "Los Incas", "correcta": false},
+          {"texto": "Los Andinos", "correcta": false},
+          {"texto": "Los Cóndores", "correcta": false}
+        ]
+      },
+      {
+        "pregunta": "¿En qué Copa América Ecuador fue subcampeón?",
+        "opciones": [
+          {"texto": "1993", "correcta": true},
+          {"texto": "1997", "correcta": false},
+          {"texto": "2001", "correcta": false},
+          {"texto": "2007", "correcta": false}
+        ]
+      }
+    ]
+  },
+  "eua": {
+    "titulo": "Bandera de Estados Unidos",
+    "descripcion": "El equipo de EE. UU. quedó en tercer lugar en el primer Mundial de 1930.",
+    "modelo": "modelo-argentina.gltf",
+    "animaciones": [],
+    "videos": [],
+    "trivia": [
+      {
+        "pregunta": "¿En qué Mundial EE.UU. llegó a semifinales?",
+        "opciones": [
+          {"texto": "1930", "correcta": true},
+          {"texto": "1994", "correcta": false},
+          {"texto": "2002", "correcta": false},
+          {"texto": "2010", "correcta": false}
+        ]
+      },
+      {
+        "pregunta": "¿Cuántas Copas Oro ha ganado Estados Unidos?",
+        "opciones": [
+          {"texto": "7", "correcta": true},
+          {"texto": "5", "correcta": false},
+          {"texto": "8", "correcta": false},
+          {"texto": "6", "correcta": false}
+        ]
+      },
+      {
+        "pregunta": "¿Quién es el máximo goleador histórico de EE.UU.?",
+        "opciones": [
+          {"texto": "Landon Donovan", "correcta": true},
+          {"texto": "Clint Dempsey", "correcta": false},
+          {"texto": "Christian Pulisic", "correcta": false},
+          {"texto": "Jozy Altidore", "correcta": false}
+        ]
+      },
+      {
+        "pregunta": "¿En qué año EE.UU. organizó el Mundial?",
+        "opciones": [
+          {"texto": "1994", "correcta": true},
+          {"texto": "1998", "correcta": false},
+          {"texto": "2002", "correcta": false},
+          {"texto": "2010", "correcta": false}
+        ]
+      },
+      {
+        "pregunta": "¿Qué jugador estadounidense ganó el Balón de Oro en 2022?",
+        "opciones": [
+          {"texto": "Christian Pulisic", "correcta": true},
+          {"texto": "Weston McKennie", "correcta": false},
+          {"texto": "Tyler Adams", "correcta": false},
+          {"texto": "Gio Reyna", "correcta": false}
+        ]
+      }
+    ]
+  },
+  "iran": {
+    "titulo": "Bandera de Irán",
+    "descripcion": "Irán ganó tres Copas Asiáticas consecutivas (1968, 1972, 1976).",
+    "modelo": "modelo-argentina.gltf",
+    "animaciones": [],
+    "videos": [],
+    "trivia": [
+      {
+        "pregunta": "¿Cuántas Copas Asiáticas ha ganado Irán?",
+        "opciones": [
+          {"texto": "3", "correcta": true},
+          {"texto": "2", "correcta": false},
+          {"texto": "4", "correcta": false},
+          {"texto": "5", "correcta": false}
+        ]
+      },
+      {
+        "pregunta": "¿En qué años Irán ganó la Copa Asiática?",
+        "opciones": [
+          {"texto": "1968, 1972, 1976", "correcta": true},
+          {"texto": "1972, 1976, 1980", "correcta": false},
+          {"texto": "1964, 1968, 1972", "correcta": false},
+          {"texto": "1976, 1980, 1984", "correcta": false}
+        ]
+      },
+      {
+        "pregunta": "¿Quién es el máximo goleador histórico de Irán?",
+        "opciones": [
+          {"texto": "Ali Daei", "correcta": true},
+          {"texto": "Karim Bagheri", "correcta": false},
+          {"texto": "Mehdi Mahdavikia", "correcta": false},
+          {"texto": "Sardar Azmoun", "correcta": false}
+        ]
+      },
+      {
+        "pregunta": "¿Cuál es el apodo de la selección iraní?",
+        "opciones": [
+          {"texto": "Team Melli", "correcta": true},
+          {"texto": "Persian Lions", "correcta": false},
+          {"texto": "Desert Eagles", "correcta": false},
+          {"texto": "Caspian Stars", "correcta": false}
+        ]
+      },
+      {
+        "pregunta": "¿Contra qué equipo Irán ganó su primer partido en Mundiales?",
+        "opciones": [
+          {"texto": "Estados Unidos", "correcta": true},
+          {"texto": "Inglaterra", "correcta": false},
+          {"texto": "Argentina", "correcta": false},
+          {"texto": "Alemania", "correcta": false}
+        ]
+      }
+    ]
+  },
+  "japon": {
+    "titulo": "Bandera de Japón",
+    "descripcion": "Japón ganó la Copa Asiática en varias ediciones y es una de las potencias de Asia.",
+    "modelo": "modelo-argentina.gltf",
+    "animaciones": [],
+    "videos": [],
+    "trivia": [
+      {
+        "pregunta": "¿Cuántas Copas Asiáticas ha ganado Japón?",
+        "opciones": [
+          {"texto": "4", "correcta": true},
+          {"texto": "3", "correcta": false},
+          {"texto": "5", "correcta": false},
+          {"texto": "2", "correcta": false}
+        ]
+      },
+      {
+        "pregunta": "¿Cuál es el apodo de la selección japonesa?",
+        "opciones": [
+          {"texto": "Samurai Blue", "correcta": true},
+          {"texto": "Rising Sun", "correcta": false},
+          {"texto": "Tokyo Warriors", "correcta": false},
+          {"texto": "Cherry Blossoms", "correcta": false}
+        ]
+      },
+      {
+        "pregunta": "¿En qué año Japón organizó el Mundial?",
+        "opciones": [
+          {"texto": "2002", "correcta": true},
+          {"texto": "1998", "correcta": false},
+          {"texto": "2006", "correcta": false},
+          {"texto": "2010", "correcta": false}
+        ]
+      },
+      {
+        "pregunta": "¿Quién es el máximo goleador histórico de Japón?",
+        "opciones": [
+          {"texto": "Kunishige Kamamoto", "correcta": true},
+          {"texto": "Shinji Okazaki", "correcta": false},
+          {"texto": "Keisuke Honda", "correcta": false},
+          {"texto": "Hidetoshi Nakata", "correcta": false}
+        ]
+      },
+      {
+        "pregunta": "¿Qué jugador japonés juega en el Liverpool?",
+        "opciones": [
+          {"texto": "Wataru Endo", "correcta": true},
+          {"texto": "Takefusa Kubo", "correcta": false},
+          {"texto": "Kaoru Mitoma", "correcta": false},
+          {"texto": "Ritsu Doan", "correcta": false}
+        ]
+      }
+    ]
+  },
+  "jordania": {
+    "titulo": "Bandera de Jordania",
+    "descripcion": "Jordania alcanzó sus mejores posiciones en Copa Asiática y se convirtió en una selección fuerte del Oeste asiático.",
+    "modelo": "modelo-argentina.gltf",
+    "animaciones": [],
+    "videos": [],
+    "trivia": [
+      {
+        "pregunta": "¿En qué año Jordania llegó a cuartos de final de la Copa Asiática?",
+        "opciones": [
+          {"texto": "2004", "correcta": true},
+          {"texto": "2007", "correcta": false},
+          {"texto": "2011", "correcta": false},
+          {"texto": "2015", "correcta": false}
+        ]
+      },
+      {
+        "pregunta": "¿Cuál es el apodo de la selección jordana?",
+        "opciones": [
+          {"texto": "Al Nashama", "correcta": true},
+          {"texto": "Desert Falcons", "correcta": false},
+          {"texto": "Jordan Lions", "correcta": false},
+          {"texto": "Royal Team", "correcta": false}
+        ]
+      },
+      {
+        "pregunta": "¿Qué jugador jordano es considerado su mayor figura histórica?",
+        "opciones": [
+          {"texto": "Hamza Al-Dardour", "correcta": true},
+          {"texto": "Hassan Abdel-Fattah", "correcta": false},
+          {"texto": "Amer Shafi", "correcta": false},
+          {"texto": "Baha' Abdel-Rahman", "correcta": false}
+        ]
+      },
+      {
+        "pregunta": "¿En qué torneo Jordania llegó a la final?",
+        "opciones": [
+          {"texto": "Copa Asiática 2023", "correcta": true},
+          {"texto": "Copa Árabe 2021", "correcta": false},
+          {"texto": "Juegos Asiáticos 2006", "correcta": false},
+          {"texto": "Copa WAFF 2014", "correcta": false}
+        ]
+      },
+      {
+        "pregunta": "¿Contra qué equipo Jordania hizo su mejor actuación?",
+        "opciones": [
+          {"texto": "Corea del Sur", "correcta": true},
+          {"texto": "Japón", "correcta": false},
+          {"texto": "Australia", "correcta": false},
+          {"texto": "Irán", "correcta": false}
+        ]
+      }
+    ]
+  },
+  "nuevazelanda": {
+    "titulo": "Bandera de Nueva Zelanda",
+    "descripcion": "Nueva Zelanda fue el único equipo invicto en la Copa del Mundo de 2010 (tres empates en la fase de grupos).",
+    "modelo": "modelo-argentina.gltf",
+    "animaciones": [],
+    "videos": [],
+    "trivia": [
+      {
+        "pregunta": "¿En qué Mundial Nueva Zelanda quedó invicta?",
+        "opciones": [
+          {"texto": "2010", "correcta": true},
+          {"texto": "1982", "correcta": false},
+          {"texto": "2006", "correcta": false},
+          {"texto": "2014", "correcta": false}
+        ]
+      },
+      {
+        "pregunta": "¿Cuál es el apodo de la selección neozelandesa?",
+        "opciones": [
+          {"texto": "All Whites", "correcta": true},
+          {"texto": "Kiwi FC", "correcta": false},
+          {"texto": "Silver Ferns", "correcta": false},
+          {"texto": "Ocean Stars", "correcta": false}
+        ]
+      },
+      {
+        "pregunta": "¿Quién anotó el gol de Nueva Zelanda en el Mundial 2010?",
+        "opciones": [
+          {"texto": "Winston Reid", "correcta": true},
+          {"texto": "Chris Wood", "correcta": false},
+          {"texto": "Shane Smeltz", "correcta": false},
+          {"texto": "Ryan Nelsen", "correcta": false}
+        ]
+      },
+      {
+        "pregunta": "¿En qué año Nueva Zelanda clasificó por primera vez a un Mundial?",
+        "opciones": [
+          {"texto": "1982", "correcta": true},
+          {"texto": "1978", "correcta": false},
+          {"texto": "1986", "correcta": false},
+          {"texto": "1990", "correcta": false}
+        ]
+      },
+      {
+        "pregunta": "¿Qué jugador neozelandés juega en el Newcastle?",
+        "opciones": [
+          {"texto": "Chris Wood", "correcta": true},
+          {"texto": "Winston Reid", "correcta": false},
+          {"texto": "Ryan Thomas", "correcta": false},
+          {"texto": "Marco Rojas", "correcta": false}
+        ]
+      }
+    ]
+  },
+  "uzbekistan": {
+    "titulo": "Bandera de Uzbekistán",
+    "descripcion": "Uzbekistán, apodada 'White Wolves', es una de las selecciones centroasiáticas que emergieron tras la disolución de la URSS.",
+    "modelo": "modelo-argentina.gltf",
+    "animaciones": [],
+    "videos": [],
+    "trivia": [
+      {
+        "pregunta": "¿Cuál es el apodo de la selección uzbeka?",
+        "opciones": [
+          {"texto": "White Wolves", "correcta": true},
+          {"texto": "Desert Foxes", "correcta": false},
+          {"texto": "Sky Blues", "correcta": false},
+          {"texto": "Steppe Eagles", "correcta": false}
+        ]
+      },
+      {
+        "pregunta": "¿En qué año Uzbekistán ganó la Copa Asiática Sub-16?",
+        "opciones": [
+          {"texto": "2012", "correcta": true},
+          {"texto": "2008", "correcta": false},
+          {"texto": "2016", "correcta": false},
+          {"texto": "2020", "correcta": false}
+        ]
+      },
+      {
+        "pregunta": "¿Quién es el máximo goleador histórico de Uzbekistán?",
+        "opciones": [
+          {"texto": "Maksim Shatskikh", "correcta": true},
+          {"texto": "Server Djeparov", "correcta": false},
+          {"texto": "Odil Ahmedov", "correcta": false},
+          {"texto": "Eldor Shomurodov", "correcta": false}
+        ]
+      },
+      {
+        "pregunta": "¿En qué torneo Uzbekistán llegó a semifinales?",
+        "opciones": [
+          {"texto": "Copa Asiática 2011", "correcta": true},
+          {"texto": "Copa Asiática 2007", "correcta": false},
+          {"texto": "Copa Asiática 2015", "correcta": false},
+          {"texto": "Copa Asiática 2019", "correcta": false}
+        ]
+      },
+      {
+        "pregunta": "¿Qué jugador uzbeko juega en la Roma?",
+        "opciones": [
+          {"texto": "Eldor Shomurodov", "correcta": true},
+          {"texto": "Jaloliddin Masharipov", "correcta": false},
+          {"texto": "Oston Urunov", "correcta": false},
+          {"texto": "Abbosbek Fayzullaev", "correcta": false}
+        ]
+      }
+    ]
+  },
+  "brzl": {
+    "titulo": "Bandera de Brasil",
+    "descripcion": "Brasil es el país con más Copas del Mundo (5 títulos) y es conocido por su estilo de juego 'jogo bonito'.",
+    "modelo": "modelo-brasil.gltf",
+    "animaciones": [],
+    "videos": [],
+    "trivia": [
+      {
+        "pregunta": "¿Cuántas Copas del Mundo tiene Brasil?",
+        "opciones": [
+          {"texto": "5", "correcta": true},
+          {"texto": "4", "correcta": false},
+          {"texto": "6", "correcta": false},
+          {"texto": "3", "correcta": false}
+        ]
+      },
+      {
+        "pregunta": "¿Quién es el máximo goleador de Brasil?",
+        "opciones": [
+          {"texto": "Pelé", "correcta": true},
+          {"texto": "Ronaldo", "correcta": false},
+          {"texto": "Neymar", "correcta": false},
+          {"texto": "Romário", "correcta": false}
+        ]
+      },
+      {
+        "pregunta": "¿En qué año Brasil ganó su primer Mundial?",
+        "opciones": [
+          {"texto": "1958", "correcta": true},
+          {"texto": "1962", "correcta": false},
+          {"texto": "1970", "correcta": false},
+          {"texto": "1954", "correcta": false}
+        ]
+      },
+      {
+        "pregunta": "¿Cuál es el apodo de la selección brasileña?",
+        "opciones": [
+          {"texto": "La Canarinha", "correcta": true},
+          {"texto": "Los Cariocas", "correcta": false},
+          {"texto": "Los Samba", "correcta": false},
+          {"texto": "Los Amazonas", "correcta": false}
+        ]
+      },
+      {
+        "pregunta": "¿Qué jugador brasileño tiene 3 Copas del Mundo?",
+        "opciones": [
+          {"texto": "Pelé", "correcta": true},
+          {"texto": "Ronaldo", "correcta": false},
+          {"texto": "Ronaldinho", "correcta": false},
+          {"texto": "Zico", "correcta": false}
+        ]
+      }
+    ]
+  }
+}

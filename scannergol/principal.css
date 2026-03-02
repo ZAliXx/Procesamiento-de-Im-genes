@@ -1,0 +1,1347 @@
+/* ===== RESET Y CONFIGURACIÓN GENERAL ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #A885F2, #3061F2, #63F2CA);
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+    padding-bottom: 150px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ===== HEADER Y ELEMENTOS SUPERIORES ===== */
+header {
+    display: block !important;
+    transition: all 0.3s ease;
+    text-align: center;
+    padding: 20px 0;
+    margin-bottom: 30px;
+}
+
+h1 {
+    display: block !important;
+    transition: all 0.3s ease;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.subtitle {
+    display: block !important;
+    transition: all 0.3s ease;
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+/* Botón volver */
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.back-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+/* ===== SELECTOR DE REGIONES ===== */
+.region-buttons {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.region-buttons h3 {
+    margin-bottom: 15px;
+    color: white;
+    font-size: 1.2rem;
+}
+
+.button-group {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.region-btn {
+    background: rgba(255, 255, 255, 0.15);
+    border: 2px solid transparent;
+    border-radius: 12px;
+    padding: 15px 20px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 140px;
+    backdrop-filter: blur(10px);
+    font-family: inherit;
+}
+
+.region-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.region-btn.active {
+    background: linear-gradient(135deg, #63F2CA, #3061F2);
+    border-color: #63F2CA;
+    box-shadow: 0 5px 20px rgba(99, 242, 202, 0.4);
+}
+
+.region-btn span {
+    display: block;
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+    line-height: 1.2;
+}
+
+.region-btn small {
+    font-size: 0.85rem;
+    opacity: 0.9;
+    font-weight: 500;
+}
+
+/* ===== SCANNER Y CANVAS ===== */
+
+.scanner-container {
+    position: relative !important;
+    width: 100% !important;
+    height: 200px !important;
+    min-height: 200px !important;
+    background: #0000001f !important;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    margin-bottom: 15px;
+    /*border: 3px solid #00ff00 !important;*/
+}
+
+.a-canvas {
+    display: block !important;
+    width: 100% !important;
+    height: 200px !important;
+    min-width: 300px !important;
+    min-height: 200px !important;
+    position: relative !important;
+    z-index: 2 !important;
+    background: #00000034 !important;
+    /*border: 2px solid yellow !important;*/
+}
+
+.scanner-container a-scene {
+    display: block !important;
+    width: 100% !important;
+    height: 200px !important;
+    min-height: 200px !important;
+    background: #00000036 !important;
+}
+
+/* Ocultar overlays de MindAR */
+.mindar-ui-overlay,
+.mindar-ui-loading,
+.mindar-ui-scanning {
+    display: none !important;
+}
+
+/* Mensaje de emergencia */
+.scanner-container::before {
+    content: "📷 Cámara AR - Si no ves la cámara, verifica los permisos";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    z-index: 1;
+    background: rgba(0, 0, 0, 0.258);
+    padding: 15px;
+    border-radius: 10px;
+    display: none;
+}
+
+.scanner-container.canvas-error::before {
+    display: block;
+}
+
+/* ===== INSTRUCCIONES Y ESTADO ===== */
+.instructions {
+    display: block !important;
+    transition: all 0.3s ease;
+    background: rgba(255, 185, 185, 0.6);
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.status {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+}
+
+.status-indicator {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    margin-right: 10px;
+    background-color: #F44336;
+}
+
+.status-active {
+    background-color: #4CAF50;
+}
+
+.status-text {
+    font-weight: 500;
+}
+
+/* ===== CONTROLES PRINCIPALES ===== */
+.controls-container {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.273);
+    backdrop-filter: blur(10px);
+    padding: 12px;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+    box-shadow: 0 -3px 15px rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+}
+
+.controls-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Controles secundarios */
+.secondary-controls {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important; 
+    gap: 8px !important;
+    margin-bottom: 15px !important;
+    width: 100% !important;
+    justify-items: center !important;
+}
+
+.btn-animation,
+.btn-trivia, 
+.btn-stats,
+.btn-play-pause,
+.btn-video-filters {
+    width: 60px !important;
+    height: 60px !important;
+    border: none !important;
+    border-radius: 12px !important;
+    font-size: 1.1rem !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3) !important;
+    color: white !important;
+    position: relative !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.secondary-btn i {
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+    margin-right: 0; 
+}
+
+.secondary-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateY(-2px);
+}
+
+/* Controles primarios */
+.primary-controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+@media (min-width: 768px) {
+    .primary-controls {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+    }
+
+}
+
+.primary-btn {
+    width: 60px; /* Cuadrado */
+    height: 60px; /* Cuadrado */
+    border: none;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    color: white;
+    position: relative;
+}
+
+.primary-btn i {
+    font-size: 0.8rem;
+    margin-bottom: 1px;
+}
+
+.primary-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+}
+
+.primary-btn:active {
+    transform: translateY(-1px) scale(1.02);
+}
+
+/* Colores de botones */
+.btn-start { background: linear-gradient(to bottom, #4CAF50, #388E3C); }
+.btn-stop { background: linear-gradient(to bottom, #F44336, #D32F2F); }
+.btn-help { background: linear-gradient(to bottom, #FF9800, #F57C00); }
+.btn-animation { background: linear-gradient(to bottom, #9C27B0, #7B1FA2); }
+.btn-trivia { background: linear-gradient(to bottom, #009688, #00796B); }
+.btn-stats { background: linear-gradient(to bottom, #FF5722, #E64A19); }
+
+/* ===== CONTROLES DE VIDEO MEJORADOS ===== */
+.video-controls {
+    position: relative;
+    display: flex;
+    gap: 8px;
+}
+
+.video-main-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-play-pause {
+    min-width: 60px !important;
+    background: linear-gradient(to bottom, #4CAF50, #388E3C) !important;
+}
+
+.btn-play-pause.playing {
+    background: linear-gradient(to bottom, #FF9800, #F57C00) !important;
+}
+
+.btn-video-filters {
+    min-width: 60px !important;
+    background: linear-gradient(to bottom, #9C27B0, #7B1FA2) !important;
+}
+
+.btn-video-filters .dropdown-arrow {
+    margin-left: 4px;
+    font-size: 0.6rem;
+    transition: transform 0.3s ease;
+}
+
+.btn-video-filters.active .dropdown-arrow {
+    transform: rotate(180deg);
+}
+
+/* Submenú de video */
+.video-submenu {
+    position: absolute;
+    bottom: 100%;
+    right: 0;
+    background: rgba(122, 71, 253, 0.98);
+    backdrop-filter: blur(20px);
+    border-radius: 8px;
+    padding: 8px;
+    margin-bottom: 5px;
+    z-index: 1000;
+    box-shadow: 0 -8px 20px rgba(63, 36, 199, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    animation: slideUp 0.3s ease;
+    min-width: 140px;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+
+.btn-stop-video {
+    border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+    margin-top: 6px !important;
+    padding-top: 8px !important;
+    background: rgba(244, 67, 54, 0.1) !important;
+}
+
+.btn-stop-video:hover {
+    background: rgba(244, 67, 54, 0.2) !important;
+    border-color: #F44336 !important;
+}
+
+/* ===== PANEL DE INFORMACIÓN ===== */
+.info-panel {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(194, 202, 252, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 25px;
+    max-width: 500px;
+    width: 90%;
+    z-index: 10000;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.info-content h2 {
+    color: #63F2CA;
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+}
+
+.info-content p {
+    line-height: 1.6;
+    margin-bottom: 20px;
+    color: white;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: white;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.close-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.1);
+}
+
+/* ===== TRIVIA - NUEVOS ESTILOS ===== */
+.trivia-panel {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    border-radius: 15px;
+    padding: 0;
+    z-index: 10002;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    width: 90%;
+    max-width: 500px;
+    max-height: 80vh;
+    overflow: hidden;
+}
+
+.trivia-content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.trivia-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.trivia-header h2 {
+    margin: 0;
+    font-size: 1.4em;
+}
+
+.trivia-body {
+    padding: 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.trivia-question {
+    font-size: 1.2em;
+    font-weight: 600;
+    margin-bottom: 20px;
+    text-align: center;
+    color: #ffcbcb;
+}
+
+.trivia-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.trivia-option {
+    padding: 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: left;
+    color: #dac5fd;
+}
+
+.trivia-option:hover {
+    border-color: #667eea;
+    background: #f8f9ff;
+}
+
+.trivia-option.correct {
+    border-color: #4CAF50;
+    background: #E8F5E8;
+}
+
+.trivia-option.incorrect {
+    border-color: #F44336;
+    background: #FFEBEE;
+}
+
+.trivia-option:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.trivia-feedback {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.trivia-feedback.feedback-correct {
+    background: #E8F5E8;
+    border: 2px solid #4CAF50;
+    color: #2E7D32;
+}
+
+.trivia-feedback.feedback-incorrect {
+    background: #FFEBEE;
+    border: 2px solid #F44336;
+    color: #C62828;
+}
+
+.trivia-next-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+.option-text {
+    font-size: 1em;
+    font-weight: 500;
+}
+
+/* ===== MARCADOR DE ESTADÍSTICAS ===== */
+.scoreboard-panel {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    border-radius: 20px;
+    padding: 25px;
+    max-width: 500px;
+    width: 90%;
+    z-index: 10000;
+    box-shadow: 0 20px 50px rgba(5, 96, 35, 0.7);
+    border: 3px solid #FFD700;
+    font-family: 'Arial', sans-serif;
+}
+
+.scoreboard-content {
+    color: white;
+}
+
+.scoreboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+    padding-bottom: 15px;
+}
+
+.scoreboard-header h2 {
+    color: #FFD700;
+    margin: 0;
+    font-size: 1.5rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.teams-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.team {
+    text-align: center;
+    flex: 1;
+}
+
+.team-flag {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.5));
+}
+
+.team-name {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #FFD700;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.team-score {
+    font-size: 3.5rem;
+    font-weight: bold;
+    color: #FFFFFF;
+    text-shadow: 3px 3px 6px rgba(187, 73, 233, 0.515);
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    padding: 10px;
+    border: 2px solid #FFD700;
+}
+
+.vs-separator {
+    padding: 0 20px;
+    color: #FFD700;
+    font-weight: bold;
+    font-size: 1.2rem;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.match-info {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.match-time {
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+    color: #FFD700;
+}
+
+.match-time i {
+    margin-right: 8px;
+}
+
+.match-stats {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+
+.stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stat:last-child {
+    border-bottom: none;
+}
+
+.stat-label {
+    color: #CCCCCC;
+    font-size: 0.9rem;
+}
+
+.stat-value {
+    color: #FFFFFF;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.score-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.score-btn {
+    background: linear-gradient(to bottom, #4CAF50, #388E3C);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 15px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.score-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+}
+
+.score-btn:active {
+    transform: translateY(-1px);
+}
+
+#add-away-goal {
+    background: linear-gradient(to bottom, #F44336, #D32F2F);
+}
+
+@keyframes goalAnimation {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+.goal-scored {
+    animation: goalAnimation 0.5s ease-in-out;
+}
+
+/* ===== BARRA LATERAL DE AYUDA ===== */
+.help-sidebar {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 380px;
+    height: 100vh;
+    background: linear-gradient(135deg, #0202fc, #6c86d0);
+    backdrop-filter: blur(20px);
+    box-shadow: -5px 0 25px rgba(0, 0, 0, 0.6);
+    z-index: 10001;
+    transition: right 0.4s ease;
+    overflow-y: auto;
+    border-left: 2px solid #63F2CA;
+}
+
+.help-sidebar.active {
+    right: 0;
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px;
+    background: rgba(0, 0, 0, 0.3);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-header h2 {
+    color: #63F2CA;
+    margin: 0;
+    font-size: 1.4rem;
+}
+
+.close-sidebar {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.close-sidebar:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: rotate(90deg);
+}
+
+.sidebar-content {
+    padding: 25px;
+}
+
+.help-section {
+    margin-bottom: 30px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.help-section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.help-section h3 {
+    color: #63F2CA;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.help-section p {
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.features-list {
+    list-style: none;
+    padding: 0;
+}
+
+.features-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.4;
+}
+
+.features-list li i {
+    color: #63F2CA;
+    margin-top: 2px;
+    min-width: 16px;
+}
+
+.features-list strong {
+    color: white;
+}
+
+.video-btn {
+    background: linear-gradient(135deg, #E91E63, #C2185B);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(233, 30, 99, 0.3);
+}
+
+.video-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(233, 30, 99, 0.4);
+}
+
+.video-btn:active {
+    transform: translateY(0);
+}
+
+/* Overlay para la barra lateral */
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(249, 79, 79, 0.7);
+    z-index: 10000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.sidebar-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ===== OVERLAY GENERAL ===== */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(246, 16, 16, 0.119);
+    z-index: 9999;
+    display: none;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .button-group {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .region-btn {
+        width: 100%;
+        max-width: 250px;
+    }
+    
+    .help-sidebar {
+        width: 320px;
+        right: -320px;
+    }
+    
+    .sidebar-header {
+        padding: 20px;
+    }
+    
+    .sidebar-content {
+        padding: 20px;
+    }
+    
+    .trivia-options {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 2rem;
+    }
+    
+    .primary-controls {
+        grid-template-columns: 1fr;
+    }
+    
+    .secondary-controls {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .video-controls {
+        flex-direction: column;
+    }
+}
+
+/* ===== COMPATIBILIDAD iOS ===== */
+video {
+    object-fit: cover;
+    -webkit-object-fit: cover;
+}
+
+a-video {
+    border-radius: 10px;
+}
+
+/* Ocultar indicador de tracking de MindAR */
+.mindar-ui-overlay.hidden,
+.mindar-ui-loading.hidden,
+.a-canvas.hidden {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+}
+
+/* ===== VIDEO DE INTRODUCCIÓN ===== */
+.intro-video-container {
+    position: relative;
+    max-width: 600px;
+    margin: 20px auto;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    background: #000;
+}
+
+.intro-video {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 18px;
+}
+
+.video-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+    padding: 30px 20px 15px;
+    text-align: center;
+}
+
+.video-overlay p {
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+    letter-spacing: 0.5px;
+}
+
+/* ===== RESPONSIVE PARA EL VIDEO ===== */
+@media (max-width: 768px) {
+    .intro-video-container {
+        max-width: 90%;
+        margin: 15px auto;
+    }
+    
+    .video-overlay p {
+        font-size: 0.9rem;
+        padding: 20px 15px 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .intro-video-container {
+        border-radius: 15px;
+        border-width: 2px;
+    }
+    
+    .video-overlay p {
+        font-size: 0.8rem;
+        padding: 15px 10px 8px;
+    }
+}
+
+/* ===== EFECTOS DE HOVER PARA BOTONES MEJORADOS ===== */
+.region-btn {
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.region-btn:hover {
+    transform: translateY(-8px) scale(1.05);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* ===== FILTROS DE VIDEO CSS ===== */
+.video-filter-options {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.filter-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    padding: 8px 10px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.7rem;
+    font-weight: 500;
+    text-align: left;
+}
+
+.filter-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateX(5px);
+}
+
+.filter-btn.active {
+    background: rgba(99, 242, 202, 0.2);
+    border-color: #63F2CA;
+}
+
+.filter-preview {
+    width: 16px;
+    height: 16px;
+    border-radius: 3px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Preview de colores para los filtros */
+.filter-preview.blue { background: linear-gradient(45deg, #0066ff, #00ccff); }
+.filter-preview.yellow { background: linear-gradient(45deg, #ffcc00, #ffff66); }
+.filter-preview.pink { background: linear-gradient(45deg, #ff66cc, #ff99ff); }
+.filter-preview.sepia { background: linear-gradient(45deg, #704214, #d2b48c); }
+
+/* ===== FILTROS DE VIDEO CSS QUE SÍ FUNCIONAN CON A-FRAME ===== */
+
+/* Filtro Azul - Usando blend modes que funcionan en WebGL */
+.video-filter-blue {
+    mix-blend-mode: overlay !important;
+    background: rgba(0, 100, 255, 0.3) !important;
+    opacity: 0.8 !important;
+}
+
+/* Filtro Amarillo */
+.video-filter-yellow {
+    mix-blend-mode: overlay !important;
+    background: rgba(255, 255, 0, 0.4) !important;
+    opacity: 0.7 !important;
+}
+
+/* Filtro Rosa */
+.video-filter-pink {
+    mix-blend-mode: overlay !important;
+    background: rgba(255, 100, 200, 0.4) !important;
+    opacity: 0.7 !important;
+}
+
+/* Filtro Sepia */
+.video-filter-sepia {
+    mix-blend-mode: multiply !important;
+    background: rgba(112, 66, 20, 0.3) !important;
+    opacity: 0.6 !important;
+}
+
+/* Sin Filtro */
+.video-filter-none {
+    mix-blend-mode: normal !important;
+    background: transparent !important;
+    opacity: 1 !important;
+}
+
+/* Separador en el submenú */
+.filter-separator {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.2);
+    margin: 8px 0;
+}
+
+/* DEBUG - Verificar si los filtros se aplican */
+.video-filter-blue {
+    filter: hue-rotate(180deg) saturate(2) !important;
+    border: 3px solid blue !important; /* Para ver visualmente */
+}
+
+.video-filter-yellow {
+    filter: hue-rotate(45deg) saturate(1.3) brightness(1.1) contrast(1.1) !important;
+    border: 3px solid yellow !important;
+}
+
+.video-filter-pink {
+    filter: hue-rotate(300deg) saturate(1.4) brightness(1.05) !important;
+    border: 3px solid pink !important;
+}
+
+.video-filter-sepia {
+    filter: sepia(0.8) saturate(0.7) brightness(1.1) contrast(0.9) !important;
+    border: 3px solid brown !important;
+}
+
+/* ===== CURSOR FIX PARA A-FRAME ===== */
+.a-canvas {
+    cursor: default !important;
+}
+
+/* Cuando no hay interacción, cursor normal */
+.a-canvas:not(.a-mouse-cursor-hover) {
+    cursor: default !important;
+}
+
+/* Solo manita en elementos interactivos */
+.a-entity:hover, 
+a-video:hover, 
+a-gltf-model:hover {
+    cursor: pointer !important;
+}
+
+/* Botones de navegación */
+.navigation-buttons {
+    text-align: center;
+    margin: 15px 0;
+    z-index: 100;
+    position: relative;
+}
+
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    font-weight: 500;
+    z-index: 1000;
+    position: relative;
+}
+
+.back-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Estilos para el progreso de trivia */
+.trivia-progress {
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 0.9em;
+    color: #666;
+    font-weight: 500;
+}
+
+.trivia-score {
+    background: rgba(99, 242, 202, 0.2);
+    padding: 5px 10px;
+    border-radius: 15px;
+    margin-left: 10px;
+    font-weight: bold;
+    color: #63F2CA;
+}
+
+/* Estilos para el progreso de trivia */
+.trivia-progress {
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 0.9em;
+    color: #666;
+    font-weight: 500;
+    background: rgba(99, 242, 202, 0.1);
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(99, 242, 202, 0.3);
+}
+
+.trivia-score {
+    background: rgba(99, 242, 202, 0.2);
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-left: 5px;
+    font-weight: bold;
+    color: #63F2CA;
+}
+
+/* ===== VERSIÓN SUPER COMPACTA ===== */
+.navigation-buttons {
+    text-align: center;
+    margin: 0 0 10px 0 !important; /* 👈 Mínimo margen */
+    z-index: 100;
+    position: relative;
+}
+
+.instructions {
+    display: block !important;
+    background: rgba(255, 185, 185, 0.6);
+    padding: 10px 12px !important; /* 👈 Padding muy compacto */
+    border-radius: 8px;
+    margin-bottom: 10px !important; /* 👈 Margen muy pequeño */
+    line-height: 1.4;
+    font-size: 0.85rem;
+}
+
+.status {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 10px 12px !important; /* 👈 Padding muy compacto */
+    border-radius: 8px;
+    margin-bottom: 10px !important; /* 👈 Margen muy pequeño */
+    display: flex;
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+.scanner-container {
+    position: relative !important;
+    width: 100% !important;
+    height: 200px !important;
+    min-height: 200px !important;
+    background: #0000001f !important;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    margin-bottom: 10px !important; /* 👈 Margen muy pequeño */
+}
+
+/* Ajustar el header también si es necesario */
+header {
+    display: block !important;
+    text-align: center;
+    padding: 15px 0 !important; /* 👈 Reducir padding del header */
+    margin-bottom: 15px !important; /* 👈 Reducir margen del header */
+}
